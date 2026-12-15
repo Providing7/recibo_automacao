@@ -44,6 +44,7 @@ export type Database = {
           cpf: string | null
           created_at: string
           data: string
+          deleted_at: string | null
           dentista: string
           descricao: string
           id: string
@@ -59,6 +60,7 @@ export type Database = {
           cpf?: string | null
           created_at?: string
           data: string
+          deleted_at?: string | null
           dentista: string
           descricao: string
           id?: string
@@ -73,6 +75,7 @@ export type Database = {
           cpf?: string | null
           created_at?: string
           data?: string
+          deleted_at?: string | null
           dentista?: string
           descricao?: string
           id?: string
@@ -87,7 +90,52 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      recibos_ativos: {
+        Row: {
+          cpf: string | null
+          created_at: string | null
+          data: string | null
+          dentista: string | null
+          descricao: string | null
+          id: string | null
+          numero: number | null
+          paciente: string | null
+          protetico: string | null
+          updated_at: string | null
+          user_id: string | null
+          valor: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          cpf?: string | null
+          created_at?: string | null
+          data?: string | null
+          dentista?: string | null
+          descricao?: string | null
+          id?: string | null
+          numero?: number | null
+          paciente?: string | null
+          protetico?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+          valor?: number | null
+        }
+        Update: {
+          cpf?: string | null
+          created_at?: string | null
+          data?: string | null
+          dentista?: string | null
+          descricao?: string | null
+          id?: string | null
+          numero?: number | null
+          paciente?: string | null
+          protetico?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+          valor?: number | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       criar_recibo: {
@@ -104,6 +152,7 @@ export type Database = {
           cpf: string | null
           created_at: string
           data: string
+          deleted_at: string | null
           dentista: string
           descricao: string
           id: string
