@@ -14,13 +14,14 @@ export async function updateSession(request: NextRequest) {
   }
 
   let response = NextResponse.next({ request });
+  const cacheHeaders: Record<string, string> = {};
 
   const supabase = createServerClient<Database>(url, key, {
     cookies: {
       getAll() {
         return request.cookies.getAll();
       },
-      setAll(cookiesToSet) {
+      setAll(cookiesToSet, headers) {
         for (const { name, value } of cookiesToSet) {
           request.cookies.set(name, value);
         }
@@ -29,6 +30,11 @@ export async function updateSession(request: NextRequest) {
 
         for (const { name, value, options } of cookiesToSet) {
           response.cookies.set(name, value, options);
+        }
+
+        Object.assign(cacheHeaders, headers);
+        for (const [header, value] of Object.entries(cacheHeaders)) {
+          response.headers.set(header, value);
         }
       },
     },
